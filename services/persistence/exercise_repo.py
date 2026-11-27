@@ -2,9 +2,7 @@ import sqlite3
 import streamlit as st
 from pathlib import Path
 
-
 _DB_PATH = str(Path(__file__).parent.parent / "data.db")
-
 
 @st.cache_resource
 def _get_connection():
@@ -12,7 +10,6 @@ def _get_connection():
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
     return connection
-
 
 def init_db():
     connection = _get_connection()
@@ -40,7 +37,6 @@ def init_db():
             )
         """)
 
-
 # Creating/inserting a new user
 def create_user(username):
     connection = _get_connection()
@@ -62,7 +58,6 @@ def get_user(username):
         WHERE name = ?
     """, (username,)).fetchone()
 
-
 # Check before creating a new user
 def get_or_create_user(username):
     user = get_user(username)
@@ -71,8 +66,6 @@ def get_or_create_user(username):
         user = create_user(username)
 
     return user
-
-
 
 def add_exercise(user_id, exercise_name, reps, sets, time):
     connection = _get_connection()

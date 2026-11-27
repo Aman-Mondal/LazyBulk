@@ -104,6 +104,7 @@ def main():
                 st.metric("Torso Angle", f"{st.session_state.torso_angle}°")
                 st.metric("Balance Status", st.session_state.balance_status)
 
+st.title("AI Live GYM Coach")
 
 if __name__ == "__main__":
     main()
